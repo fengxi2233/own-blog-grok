@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="个人主页网站模板：二次元背景、液态玻璃与简约控件。" />
+    <meta name="theme-color" content="#c9a0c8" />
+    <title>个人主页</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/anime-bg-mobile.jpg" />
+        <img src="assets/anime-bg-desktop.jpg" alt="" />
+      </picture>
+      <div class="bg-veil"></div>
+    </div>
+
+    <canvas id="drift" class="drift" aria-hidden="true"></canvas>
+
+    <header class="topbar glass" id="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" data-field="name">林夏</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="页面导航">
+        <a href="#home" data-nav="home">首页</a>
+        <a href="#about" data-nav="about">关于</a>
+        <a href="#works" data-nav="works">足迹</a>
+        <a href="#contact" data-nav="contact">联系</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="motionToggle" type="button" aria-pressed="false" title="暂停飘落">
+          <span class="sr-only">暂停或继续飘落动画</span>
+          <span class="icon-pause" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" title="打开菜单">
+          <span class="sr-only">打开菜单</span>
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <article class="profile glass">
+          <div class="avatar-wrap">
+            <img class="avatar" data-avatar src="assets/avatar.jpg" alt="头像" width="112" height="112" />
+          </div>
+          <p class="eyebrow"><span data-field="handle">@linxia</span> · <span data-field="location">杭州</span></p>
+          <h1 data-field="name">林夏</h1>
+          <p class="role" data-field="role">独立开发者 · 写作者</p>
+          <p class="tagline" data-field="tagline">把日子过成喜欢的样子，也把喜欢的事慢慢做成。</p>
+          <p class="bio" data-field="bio">你好，我是林夏。平时写代码、记笔记，也喜欢在傍晚散步。</p>
+          <p class="status glass-chip"><span class="dot" aria-hidden="true"></span><span data-field="status">正在做个人博客</span></p>
+          <div class="socials" data-socials></div>
+        </article>
+      </section>
+
+      <section class="panel glass" id="about">
+        <h2 data-about-title>关于我</h2>
+        <div class="about-copy" data-about-copy></div>
+        <dl class="facts" data-facts></dl>
+      </section>
+
+      <section class="panel glass" id="works">
+        <h2 data-works-title>最近足迹</h2>
+        <div class="works" data-works></div>
+      </section>
+
+      <section class="panel glass contact" id="contact">
+        <h2 data-contact-title>来信就好</h2>
+        <p data-contact-text>合作、约稿，或只是想打个招呼，都可以写信给我。</p>
+        <a class="btn" data-contact-action href="mailto:hello@example.com">写一封邮件</a>
+      </section>
+    </main>
+
+    <footer class="footer glass">
+      <p data-field="footer">页面内容可在 content.js 中修改 · 背景为原创二次元插画</p>
+    </footer>
+
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
